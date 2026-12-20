@@ -1,0 +1,113 @@
+/* ==========================================================================
+   LOCATION SECTION
+   ========================================================================== */
+.location-section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.location-info>p {
+    color: var(--text-muted);
+    margin: 14px 0 28px;
+    max-width: 44ch;
+}
+
+.info-rows {
+    border-top: 1px solid var(--border);
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+}
+
+.info-key {
+    color: var(--text-muted);
+}
+
+.info-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s var(--ease);
+}
+
+.info-link:hover {
+    color: var(--complement);
+}
+
+.media-frame {
+    width: 100%;
+    background: linear-gradient(145deg, var(--surface) 0%, var(--complement-dark) 100%);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.media-location {
+    aspect-ratio: 16 / 10;
+}
+
+.media-location img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.media-placeholder-grid {
+    text-align: center;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+}
+
+.media-caption {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+@media (min-width: 768px) {
+    .location-section {
+        padding: 96px 0;
+    }
+}
+
+@media (min-width: 960px) {
+    .location-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 64px;
+    }
+}
+
+@media (max-width: 520px) {
+    .location-section {
+        padding: 56px 0;
+    }
+
+    .info-row {
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 12px;
+        font-size: 0.88rem;
+    }
+}

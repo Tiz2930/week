@@ -1,0 +1,296 @@
+/* ==========================================================================
+   HERO FULL-BLEED CON IMAGEN RESPONSIVE (WEEK | BLANCO & NEGRO)
+   ========================================================================== */
+.hero-fullbleed {
+    position: relative;
+    width: 100%;
+    min-height: 90svh;
+    background: #0b0b0c;
+    color: #ffffff;
+    border-bottom: 1px solid var(--border-strong);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.hero-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+.hero-bg-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    display: block;
+}
+
+/* Degradado más profundo en mobile para que el texto respire y tenga contraste */
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.3) 0%,
+            rgba(0, 0, 0, 0.1) 35%,
+            rgba(0, 0, 0, 0.65) 68%,
+            rgba(0, 0, 0, 0.96) 100%);
+    pointer-events: none;
+}
+
+.hero-fullbleed-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: calc(var(--header-h) + 28px) 20px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.hero-frame-overlay {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Stats con separación sutil abajo en mobile */
+.hero-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    max-width: 680px;
+}
+
+.hero-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 4.5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    line-height: 1.05;
+}
+
+.hero-stat span {
+    display: block;
+    font-size: clamp(0.68rem, 2.6vw, 0.88rem);
+    line-height: 1.25;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 5px;
+}
+
+.hero-bottom-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.hero-action-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* En mobile el botón ocupa todo el ancho para que sea más cómodo al tacto */
+.hero-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 7px 7px 7px 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0b0b0c;
+    font-size: 0.94rem;
+    font-weight: 600;
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.hero-pill-cta:hover {
+    background: #e4e4e7;
+    transform: translateY(-1px);
+}
+
+.hero-pill-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0b0b0c;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Mobile limpio: oculta el párrafo largo en pantallas chicas */
+.hero-overlay-copy {
+    display: none;
+}
+
+/* Preview card compacta y horizontal en mobile */
+.hero-preview-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 15, 17, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px 8px 8px;
+    text-align: left;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.hero-preview-card:hover {
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.hero-preview-thumb {
+    width: 120px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.94);
+    text-align: center;
+    padding: 4px;
+    overflow: hidden;
+}
+
+.hero-preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-preview-meta {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.preview-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (HERO)
+   ========================================================================== */
+@media (min-width: 760px) {
+    .hero-fullbleed {
+        min-height: clamp(540px, 100svh, 860px);
+    }
+
+    .hero-bg-media {
+        object-position: center 35%;
+    }
+
+    .hero-bg-overlay {
+        background: linear-gradient(180deg,
+                rgba(0, 0, 0, 0.35) 0%,
+                rgba(0, 0, 0, 0.12) 42%,
+                rgba(0, 0, 0, 0.92) 100%);
+    }
+
+    .hero-fullbleed-inner {
+        padding: calc(var(--header-h) + 24px) 20px clamp(24px, 4vw, 48px);
+    }
+
+    .hero-stats-row {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .hero-pill-cta {
+        width: fit-content;
+        padding: 6px 6px 6px 18px;
+        font-size: 0.9rem;
+    }
+
+    .hero-pill-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .hero-overlay-copy {
+        display: block;
+        max-width: 44ch;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* Vuelve al formato vertical original en tablet/desktop */
+    .hero-preview-card {
+        display: block;
+        max-width: 240px;
+        padding: 8px;
+    }
+
+    .hero-preview-thumb {
+        width: 100%;
+        font-size: 0.85rem;
+    }
+
+    .hero-preview-meta {
+        margin-top: 8px;
+        font-size: 0.72rem;
+    }
+}
+
+@media (min-width: 820px) {
+    .hero-frame-overlay {
+        gap: 10px;
+    }
+
+    .hero-stats-row {
+        gap: 16px;
+        margin-bottom: -48px;
+    }
+
+    .hero-bottom-bar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .hero-action-cluster {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .hero-preview-card {
+        flex-shrink: 0;
+    }
+}

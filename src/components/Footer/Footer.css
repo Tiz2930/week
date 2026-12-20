@@ -1,0 +1,54 @@
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+    padding: 40px 0;
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-brand p,
+.footer-copy {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    transition: color 0.2s var(--ease);
+}
+
+.footer-links a:hover {
+    color: var(--complement);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+@media (min-width: 640px) {
+    .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 520px) {
+    .site-footer {
+        padding: 32px 0;
+    }
+
+    .footer-links {
+        gap: 14px 18px;
+    }
+}

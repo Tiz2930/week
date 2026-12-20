@@ -1,0 +1,123 @@
+/* ==========================================================================
+   SECTIONS GENERAL
+   ========================================================================== */
+.section-index {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--complement);
+    margin-bottom: 12px;
+}
+
+.editorial-section,
+.plans-section,
+.shop-section,
+.location-section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.editorial-left h2,
+.plans-section h2,
+.shop-section h2,
+.location-section h2 {
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    font-weight: 700;
+}
+
+.editorial-right>p {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    max-width: 56ch;
+}
+
+.specs-list {
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.specs-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.spec-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.spec-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+@media (min-width: 768px) {
+
+    .editorial-section,
+    .plans-section,
+    .shop-section,
+    .location-section {
+        padding: 96px 0;
+    }
+
+    .editorial-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: start;
+    }
+
+    .editorial-left {
+        position: sticky;
+        top: 96px;
+    }
+
+    .specs-list li {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .spec-title {
+        flex: 0 0 240px;
+    }
+
+    .spec-desc {
+        flex: 1;
+        text-align: right;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .editorial-section,
+    .plans-section,
+    .shop-section,
+    .location-section {
+        padding: 56px 0;
+    }
+
+    .editorial-right>p {
+        font-size: 1rem;
+        margin-bottom: 22px;
+    }
+
+    .specs-list li {
+        padding: 14px 0;
+    }
+}

@@ -1,0 +1,98 @@
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    background-color: #25d366;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 20px 25px -5px rgba(16, 45, 70, 0.35),
+        0 8px 10px -6px rgba(16, 45, 70, 0.35);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    animation: whatsapp-enter 0.4s ease-out 0.8s forwards;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+    background-color: #20bd5a;
+    transform: scale(1.08);
+}
+
+.whatsapp-float:active {
+    transform: scale(0.94);
+}
+
+.whatsapp-float__pulse {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background-color: rgba(37, 211, 102, 0.4);
+    opacity: 0.6;
+    animation: whatsapp-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+}
+
+.whatsapp-float:hover .whatsapp-float__pulse {
+    opacity: 0;
+}
+
+.whatsapp-float__icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+@keyframes whatsapp-enter {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes whatsapp-ping {
+
+    75%,
+    100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
+}
+
+@media (min-width: 640px) {
+    .whatsapp-float {
+        right: 28px;
+        bottom: 28px;
+        width: 64px;
+        height: 64px;
+    }
+
+    .whatsapp-float__icon {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: background-color 0.3s ease;
+    }
+
+    .whatsapp-float:hover,
+    .whatsapp-float:active {
+        transform: none;
+    }
+
+    .whatsapp-float__pulse {
+        display: none;
+    }
+}
